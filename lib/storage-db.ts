@@ -191,20 +191,6 @@ export async function deleteConversion(conversionId: string): Promise<boolean> {
 }
 
 // Mot de passe admin
-export async function getAdminPassword(): Promise<string> {
-  try {
-    const response = await fetch('/api/password');
-    if (!response.ok) {
-      return 'admin123';
-    }
-    const data = await response.json();
-    return data.password || 'admin123';
-  } catch (error) {
-    console.error('Erreur getAdminPassword:', error);
-    return 'admin123';
-  }
-}
-
 export async function verifyAdminPassword(password: string): Promise<boolean> {
   try {
     const response = await fetch('/api/password', {

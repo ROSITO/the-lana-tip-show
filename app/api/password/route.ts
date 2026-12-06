@@ -1,39 +1,8 @@
+export const dynamic = 'force-dynamic';
+
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { initDatabase } from '@/lib/db';
-
-// GET - Récupérer le mot de passe admin
-export async function GET() {
-  try {
-    try {
-      await initDatabase();
-    } catch (initError: any) {
-      if (initError.message?.includes('migrate')) {
-        return NextResponse.json({ 
-          error: 'Les tables n\'existent pas encore',
-          hint: 'Exécutez: npx prisma migrate dev'
-        }, { status: 500 });
-      }
-    }
-    
-    const adminPassword = await prisma.adminPassword.findFirst({
-      orderBy: { createdAt: 'desc' }
-    });
-
-    // Si aucun mot de passe n'existe, retourner le mot de passe par défaut
-    if (!adminPassword) {
-      return NextResponse.json({ password: 'admin123' });
-    }
-
-    return NextResponse.json({ password: adminPassword.password });
-  } catch (error: any) {
-    console.error('Erreur API password:', error);
-    return NextResponse.json({ 
-      error: 'Erreur serveur',
-      details: process.env.NODE_ENV === 'development' ? error.message : undefined
-    }, { status: 500 });
-  }
-}
 
 // POST - Vérifier le mot de passe
 export async function POST(request: NextRequest) {
