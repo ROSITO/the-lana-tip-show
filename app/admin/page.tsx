@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Plus, Minus, LogOut, TrendingUp, TrendingDown, History, Gift, Trash2, X, Key, ListTodo, Edit2, RotateCw, Wallet, TrendingUp as TrendingUpIcon, DollarSign } from 'lucide-react';
-import { getPointsData, addPoints, removePoints, type PointTransaction, getConversions, addConversion, deleteConversion, type ConversionOption, getAdminPassword, setAdminPassword, verifyAdminPassword, getTasks, addTask, deleteTask, type TaskOption, setPointsDirectly, deleteTransaction, resetWheelOfFortune, getBankBalance, setBankBalance as setBankBalanceAPI, getBankTransactions, deleteBankTransaction, type BankTransaction, getFinancialProducts, addFinancialProduct, deleteFinancialProduct, type FinancialProduct } from '@/lib/storage-db';
+import { getPointsData, addPoints, removePoints, type PointTransaction, getConversions, addConversion, deleteConversion, type ConversionOption, setAdminPassword, verifyAdminPassword, getTasks, addTask, deleteTask, type TaskOption, setPointsDirectly, deleteTransaction, resetWheelOfFortune, getBankBalance, setBankBalance as setBankBalanceAPI, getBankTransactions, deleteBankTransaction, type BankTransaction, getFinancialProducts, addFinancialProduct, deleteFinancialProduct, type FinancialProduct } from '@/lib/storage-db';
 
 export default function AdminPage() {
   const router = useRouter();
